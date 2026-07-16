@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shubhra ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(-45deg,#ff6b81,#ff8fa3,#ffd6e0,#ffc2d1);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:#fff;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.hidden{
+display:none;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:25px;
+text-align:center;
+}
+
+h1{
+font-size:42px;
+margin-bottom:20px;
+text-shadow:0 3px 15px rgba(0,0,0,.25);
+}
+
+h2{
+font-size:32px;
+margin-bottom:20px;
+}
+
+p{
+max-width:700px;
+font-size:19px;
+line-height:1.8;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+color:#ff3366;
+background:white;
+transition:.35s;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#loading{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff5c8a;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:
+</style>
+
+</head>
+
+<body>
+
+<div id="loading">
+<h1>❤️ Just A Moment...</h1>
+<p>Preparing something special for Shubhra</p>
+</div>
+
+<div class="hearts"></div>
+
+<section id="welcome">
+
+<h1>Dear Shubhra ❤️</h1>
+
+<p>
+This isn't just a webpage...
+It's a small piece of my heart.
+</p>
+
+<button id="startBtn">
+Open My Heart 💌
+</button>
+
+</section>
+
+<section id="envelope" class="hidden">
+
+<div class="letter">
+
+<h2>I'm Truly Sorry</h2>
+
+<div id="typing"></div>
+
+<button id="continueBtn">
+See Our Memories ❤️
+</button>
+
+</div>
+
+</section>
+
+<section id="gallery" class="hidden">
+
+<h2>Every Memory Matters ❤️</h2>
+
+<div class="slider">
+
+<img id="slideImage" src="photo1.jpg">
+
+</div>
+
+<p id="caption"></p>
+
+<button id="nextBtn">
+Continue 💖
+</button>
+
+</section>
+
+<section id="final" class="hidden">
+
+<h1>Shubhra ❤️</h1>
+
+<p>
+
+I know I made mistakes.
+
+I never wanted to hurt you.
+
+Every smile we shared still means everything to me.
+
+I don't know whether you'll forgive me today...
+
+or tomorrow...
+
+But I'll always respect your decision.
+
+Thank you for reading this.
+
+</p>
+
+<button id="forgiveBtn">
+Will You Forgive Me? 🌹
+</button>
+
+<div id="thankyou" class="hidden">
+
+<h2>
+Thank You ❤️
+</h2>
+
+<p>
+
+Whether your answer is yes or no...
+
+I sincerely wish happiness, peace, and success for you.
+
+— MD Saad
+
+</p>
+
+</div>
+
+</section>
+
+<audio id="music" controls>
+
+<source src="song.mp3" type="audio/mpeg">
+
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<script>
+// --------------------
+// Floating Hearts
+// --------------------
+
+const hearts = document.querySelector(".hearts");
+
+function createHeart(){
+
+const heart = document.createElement("span");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.fontSize=(18+Math.random()*25)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+hearts.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,350);
+
+
+// --------------------
+// Typing Letter
+// --------------------
+
+const letter=`Dear Shubhra,
+
+I'm truly sorry for hurting you.
+
+Every moment with you has always been precious to me.
+
+I know words alone cannot undo my mistakes, but they come straight from my heart.
+
+If I could go back in time, I would choose kindness, patience and better actions.
+
+You deserve happiness, respect and peace.
+
+No matter what happens, I'll always be thankful for every memory we shared.
+
+I sincerely hope one day you'll forgive me.
+
+— MD Saad ❤️`;
+
+let index=0;
+
+function typeLetter(){
+
+const target=document.getElementById("typing");
+
+if(index<letter.length){
+
+target.innerHTML+=letter.charAt(index);
+
+index++;
+
+setTimeout(typeLetter,35);
+
+}
+
+}
+
+
+// --------------------
+// Screen Navigation
+// --------------------
+
+const welcome=document.getElementById("welcome");
+const envelope=document.getElementById("envelope");
+const gallery=document.getElementById("gallery");
+const finalPage=document.getElementById("final");
+
+document.getElementById("startBtn").onclick=function(){
+
+welcome.classList.add("hidden");
+
+envelope.classList.remove("hidden");
+
+typeLetter();
+
+document.getElementById("music").play().catch(()=>{});
+
+};
+
+
+document.getElementById("continueBtn").onclick=function(){
+
+envelope.classList.add("hidden");
+
+gallery.classList.remove("hidden");
+
+};
+
+
+document.getElementById("nextBtn").onclick=function(){
+
+gallery.classList.add("hidden");
+
+finalPage.classList.remove("hidden");
+
+};
+
+
+// --------------------
+// Slideshow
+// --------------------
+
+const photos=[
+"photo1.jpg",
+"photo2.jpg",
+"photo3.jpg"
+];
+
+const captions=[
+
+"Every memory reminds me of your smile ❤️",
+
+"Some moments become unforgettable ❤️",
+
+"I hope we can create beautiful memories again 🌹"
+
+];
+
+let slide=0;
+
+function nextSlide(){
+
+slide++;
+
+if(slide>=photos.length){
+
+slide=0;
+
+}
+
+document.getElementById("slideImage").src=photos[slide];
+
+document.getElementById("caption").innerHTML=captions[slide];
+
+}
+
+setInterval(nextSlide,3500);
+
+
+// --------------------
+// Final Button
+// --------------------
+
+document.getElementById("forgiveBtn").onclick=function(){
+
+document.getElementById("thankyou").classList.remove("hidden");
+
+window.scrollTo({
+
+top:document.body.scrollHeight,
+
+behavior:"smooth"
+
+});
+
+};
+
+
+// -------- Live Waiting Timer --------
+
+const timer=document.createElement("div");
+
+timer.style.position="fixed";
+timer.style.top="15px";
+timer.style.right="15px";
+timer.style.padding="10px 16px";
+timer.style.background="rgba(255,255,255,.18)";
+timer.style.backdropFilter="blur(10px)";
+timer.style.borderRadius="15px";
+timer.style.color="white";
+timer.style.fontWeight="600";
+timer.style.zIndex="999";
+
+document.body.appendChild(timer);
+
+const startDate=new Date("2026-07-16T00:00:00");
+
+function updateTimer(){
+
+const now=new Date();
+
+const diff=Math.floor((now-startDate)/1000);
+
+const days=Math.floor(diff/86400);
+const hours=Math.floor((diff%86400)/3600);
+const mins=Math.floor((diff%3600)/60);
+
+timer.innerHTML=
+"💖 Waiting: "+days+"d "+hours+"h "+mins+"m";
+
+}
+
+setInterval(updateTimer,1000);
+
+updateTimer();
+
+
+// -------- Sparkles --------
+
+function sparkle(){
+
+const star=document.createElement("div");
+
+star.innerHTML="✨";
+
+star.style.position="fixed";
+star.style.left=Math.random()*window.innerWidth+"px";
+star.style.top=Math.random()*window.innerHeight+"px";
+star.style.fontSize=(15+Math.random()*15)+"px";
+star.style.pointerEvents="none";
+star.style.opacity="1";
+star.style.transition="2s";
+star.style.zIndex="2";
+
+document.body.appendChild(star);
+
+setTimeout(()=>{
+
+star.style.opacity="0";
+star.style.transform="translateY(-40px) scale(2)";
+
+},100);
+
+setTimeout(()=>{
+
+star.remove();
+
+},2200);
+
+}
+
+setInterval(sparkle,500);
+
+
+// -------- Confetti --------
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let confetti=[];
+
+function createConfetti(){
+
+for(let i=0;i<180;i++){
+
+confetti.push({
+
+x:Math.random()*canvas.width,
+
+y:-20,
+
+r:Math.random()*8+4,
+
+dx:(Math.random()-0.5)*5,
+
+dy:Math.random()*5+2,
+
+c:`hsl(${Math.random()*360},100%,60%)`
+
+});
+
+}
+
+}
+
+function animateConfetti(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+confetti.forEach((p)=>{
+
+ctx.beginPath();
+
+ctx.fillStyle=p.c;
+
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fill();
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+});
+
+confetti=confetti.filter(p=>p.y<canvas.height+20);
+
+requestAnimationFrame(animateConfetti);
+
+}
+
+animateConfetti();
+
+
+// -------- Final Celebration --------
+
+document.getElementById("forgiveBtn").addEventListener("click",()=>{
+
+createConfetti();
+
+for(let i=0;i<40;i++){
+
+setTimeout(createHeart,i*120);
+
+}
+
+alert("❤️ Thank you for reading my apology, Shubhra.");
+
+});
+
+
+// -------- Responsive Canvas --------
+
+window.addEventListener("resize",()=>{
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+});
+
+
+
+</script>
+
+</body>
+</html>
